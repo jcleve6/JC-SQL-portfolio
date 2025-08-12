@@ -1,0 +1,126 @@
+sql_fundamentals_exploring_movie_dataset
+
+-- This query pulls the tables: Runtime, Genre, IMDB_Rating, and Series_Title from the IMDB Top 100 Dataset --
+SELECT
+  Runtime,
+  Genre,
+  IMDB_Rating,
+  Series_Title
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset; 
+-- This query pulls the Titles released in the year 1991
+SELECT 
+  Series_Title,
+  Runtime,
+  Genre,
+  Released_Year
+FROM 
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset 
+WHERE
+ Released_Year = '1991';
+-- This query counts all of the titles in the dataset
+SELECT
+COUNT(*)
+FROM swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset;
+-- This query pulls the titles released in the year 2001 with a runtime < 180 mins and a IMDB rating > 7.7
+SELECT
+  Series_Title,
+  Genre,
+  Released_Year,
+  IMDB_Rating,
+  Runtime
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset 
+WHERE 
+  Released_Year = '2001' AND IMDB_Rating > 7.7 AND Runtime < '180 min';
+-- This query pulls all of the title directed by Quentin Taratino and Wes Anderson in descending order
+SELECT
+  Series_Title,
+  Director,
+  Released_Year,
+  Genre,
+  IMDB_Rating,
+  Runtime
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+WHERE 
+  Director IN ('Wes Anderson', 'Quentin Tarantino')
+ORDER BY IMDB_Rating DESC;
+-- This query pulls the titles by descending order that have 'The' in the name
+SELECT
+  Series_Title,
+  Director,
+  Released_Year,
+  Genre,
+  IMDB_Rating,
+  Runtime
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+WHERE 
+  Series_Title LIKE ('The%')
+ORDER BY 
+  IMDB_Rating DESC;
+-- This query ranks all titles in ascending order based in the IMDB Rating
+SELECT
+  Series_Title,
+  Director,
+  Released_Year,
+  Genre,
+  IMDB_Rating,
+  Runtime
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+ORDER BY
+ IMDB_Rating ASC;
+-- This query ranks the top grossing titles in descending order and limits the list to 12 titles
+SELECT
+  Series_Title,
+  Director,
+  Gross, 
+  Released_Year,
+  IMDB_Rating,
+  Runtime,
+  Genre
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+ORDER BY 
+  gross DESC LIMIT 12;
+-- Counting the number of titles directed by Martin Scorsese (10)
+SELECT
+COUNT
+  (*) 
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+WHERE
+  Director = 'Martin Scorsese'
+-- This query aggregates the average score (7.949) of the titles listed in the IMDB_Rating column
+SELECT
+AVG
+  (IMDB_Rating)
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset;
+-- This query aggregates the sum of all entries in the Runtime column
+SELECT
+  SUM(CAST(REGEXP_EXTRACT(Runtime, r'(\d+)') AS INT64))
+FROM
+  `swift-hangar-425215-r1`.`imdb_top_1000`.`imdb_movie_dataset`;
+-- This query pulls the Max (9.3) and Min (7.6) ratings from the titles in the IMDB_Rating column
+SELECT
+  MAX(IMDB_Rating), MIN(IMDB_Rating)
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset;
+-- This query counts the number of titles per Genre in descending order
+SELECT
+  Genre,
+COUNT(*) AS movie_count
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+GROUP BY Genre ORDER BY movie_count DESC;
+-- This query pulls an average of scores by director to show their avgerage IMDB Rating and listing them in descending order
+SELECT
+  Director,
+AVG(IMDB_Rating) AS avg_director_rating
+FROM
+  swift-hangar-425215-r1.imdb_top_1000.imdb_movie_dataset
+GROUP BY Director HAVING COUNT(*) > 2
+ORDER BY avg_director_rating DESC;
